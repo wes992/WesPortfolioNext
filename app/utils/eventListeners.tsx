@@ -13,42 +13,40 @@ const DEFAULT_OPTIONS = {
 export const useScrollEffect = (
   containerRef: RefObject<HTMLElement>,
   scale = DEFAULT_SCALE,
-  options: Partial<typeof DEFAULT_OPTIONS> = DEFAULT_OPTIONS
+  _options: Partial<typeof DEFAULT_OPTIONS> = DEFAULT_OPTIONS
 ) => {
-  const combinedOptions = {
-    ...DEFAULT_OPTIONS,
-    ...options,
-    root: containerRef.current,
-  };
-  const callback = (entries: any[]) => {
-    const [entry] = entries;
-    const scrollCallback = () => {
-      const windowOffset = window.scrollY;
-      const scrollHeight = combinedOptions.root?.scrollHeight || 0;
-      const itemOffset = entry.target.offsetTop;
-      const offset = windowOffset - itemOffset - scrollHeight;
-      const scaledOffset = `${offset * scale}px`;
-
-      entry!.target.style.backgroundPositionY = scaledOffset;
-    };
-    if (entry.isIntersecting) {
-      window.addEventListener("scroll", scrollCallback);
-    } else {
-      window.removeEventListener("scroll", scrollCallback);
-    }
-  };
-
   useEffect(() => {
-    const observer = new IntersectionObserver(callback, combinedOptions);
-    const ref = containerRef.current;
-    if (ref) {
-      observer.observe(ref);
-    }
+    const element = containerRef.current;
+    if (!element) return;
+
+    let listening = false;
+    const onScroll = () => {
+      const shift = window.scrollY - element.offsetTop;
+      element.style.backgroundPositionY = `${shift * scale}px`;
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        if (entry.isIntersecting) {
+          if (!listening) {
+            window.addEventListener("scroll", onScroll);
+            listening = true;
+          }
+          onScroll();
+        } else if (listening) {
+          window.removeEventListener("scroll", onScroll);
+          listening = false;
+        }
+      },
+      { root: null, rootMargin: "0px", threshold: 0 }
+    );
+
+    observer.observe(element);
 
     return () => {
-      if (ref) {
-        observer.unobserve(ref);
-      }
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
     };
-  }, [containerRef.current, combinedOptions, callback]);
+  }, [containerRef, scale]);
 };

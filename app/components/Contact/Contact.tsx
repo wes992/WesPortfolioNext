@@ -33,14 +33,14 @@ const Contact = () => {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <LinkedIn height="40px" width="40px" fill={"white"} />
+          <LinkedIn height="40px" width="40px" fill="currentColor" />
         </Link>
         <Link
           href={"https://github.com/wes992"}
           target="_blank"
           rel="noopener noreferrer"
         >
-          <GitHub height="40px" width="40px" fill={"white"} />
+          <GitHub height="40px" width="40px" fill="currentColor" />
         </Link>
       </div>
     </div>

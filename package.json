@@ -6,10 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "migrate:projects": "node scripts/migrate-projects.mjs"
   },
   "dependencies": {
-    "firebase": "^10.12.5",
+    "firebase": "^10.14.1",
     "next": "14.2.5",
     "nodemailer": "^6.9.14",
     "react": "^18",

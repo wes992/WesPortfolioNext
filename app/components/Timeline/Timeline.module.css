@@ -76,7 +76,8 @@
 
 .techChip {
   padding: 0.25rem 0.5rem;
-  background-color: rgba(125, 125, 125, 0.7); /* change this */
+  background-color: rgba(var(--media-foreground-rgb), 0.16);
+  color: rgb(var(--media-foreground-rgb));
   border-radius: 1rem;
   font-size: 0.75rem;
   margin: 0.5rem;

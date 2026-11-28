@@ -1,6 +1,7 @@
 .container {
   background-color: rgb(var(--callout-rgb));
-  border: 1px solid rbg(var(--callout-border-rgb));
+  color: rgb(var(--foreground-rgb));
+  border: 1px solid rgb(var(--callout-border-rgb));
   height: 100%;
   min-height: 400px;
   width: 80%;
@@ -43,8 +44,20 @@
     & > textarea {
       border-radius: 0.5rem;
       margin-bottom: 1rem;
-      padding: 0.5rem;
-      background-color: rgba(var(--accent-color), 0.1);
+      padding: 0.6rem 0.75rem;
+      color: rgb(var(--foreground-rgb));
+      background-color: rgb(var(--field-rgb));
+      border: 1px solid rgb(var(--field-border-rgb));
+      font: inherit;
+
+      &::placeholder {
+        color: rgb(var(--muted-rgb));
+      }
+
+      &:focus {
+        outline: 2px solid rgb(var(--accent-color));
+        border-color: rgb(var(--accent-color));
+      }
     }
 
     & > input {
@@ -59,11 +72,16 @@
 
     & > button {
       height: 3rem;
-      font-size: 1.2rem;
+      font: inherit;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgb(var(--media-foreground-rgb));
       border-radius: 0.5rem;
       padding: 0.5rem 1rem;
-      background-color: rgba(var(--accent-color), 0.4);
-      border: 1px solid rgba(var(--accent-color), 0.7);
+      background-color: rgb(var(--accent-color));
+      border: 1px solid rgb(var(--accent-color));
+      cursor: pointer;
     }
   }
 

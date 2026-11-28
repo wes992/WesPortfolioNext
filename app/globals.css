@@ -5,9 +5,11 @@
     "Segoe UI Mono", "Roboto Mono", "Oxygen Mono", "Ubuntu Monospace",
     "Source Code Pro", "Fira Mono", "Droid Sans Mono", "Courier New", monospace;
 
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --foreground-rgb: 24, 32, 41;
+  --media-foreground-rgb: 255, 255, 255;
+  --muted-rgb: 78, 90, 104;
+  --background-start-rgb: 226, 232, 238;
+  --background-end-rgb: 243, 246, 249;
 
   --primary-glow: conic-gradient(
     from 180deg at 50% 50%,
@@ -34,18 +36,25 @@
     #00000080
   );
 
-  --callout-rgb: 119, 120, 121;
-  --callout-border-rgb: 172, 175, 176;
-  --card-rgb: 180, 185, 188;
-  --card-border-rgb: 131, 134, 135;
+  --callout-rgb: 255, 255, 255;
+  --callout-border-rgb: 186, 198, 210;
+  --card-rgb: 255, 255, 255;
+  --card-border-rgb: 196, 206, 216;
+  --surface-rgb: 255, 255, 255;
+  --field-rgb: 255, 255, 255;
+  --field-border-rgb: 168, 180, 194;
 
-  --accent-color: 90, 180, 255;
-  --overlay-rgba: 0, 0, 0, 0.2;
+  --accent-color: 0, 95, 184;
+  --media-accent-rgb: 147, 197, 255;
+  --overlay-rgba: 0, 0, 0, 0.04;
+  --media-overlay-rgba: 0, 0, 0, 0.55;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --foreground-rgb: 255, 255, 255;
+    --media-foreground-rgb: 255, 255, 255;
+    --muted-rgb: 196, 202, 210;
     --background-start-rgb: 150, 150, 150;
     --background-end-rgb: 175, 175, 175;
 
@@ -73,9 +82,14 @@
     --callout-border-rgb: 108, 108, 108;
     --card-rgb: 100, 100, 100;
     --card-border-rgb: 200, 200, 200;
+    --surface-rgb: 20, 20, 20;
+    --field-rgb: 32, 32, 32;
+    --field-border-rgb: 120, 120, 120;
 
     --accent-color: 70, 130, 180;
-    --overlay-rgba: 0, 0, 0, 0.4;
+    --media-accent-rgb: 147, 197, 255;
+    --overlay-rgba: 0, 0, 0, 0.45;
+    --media-overlay-rgba: 0, 0, 0, 0.5;
   }
 }
 
@@ -92,11 +106,15 @@ body {
   scroll-behavior: smooth;
 }
 
+html {
+  color-scheme: light;
+}
+
 body {
   color: rgb(var(--foreground-rgb));
   background: linear-gradient(
     to bottom,
-    transparent,
+    rgb(var(--background-start-rgb)),
     rgb(var(--background-end-rgb))
   );
   /* rgb(var(--background-start-rgb)); */

@@ -11,7 +11,7 @@ const Experience = ({}) => {
   return (
     <div ref={ref} className={styles.container}>
       <div className={styles.overlay}>
-        <Header number="03" title="Experience" />
+        <Header number="04" title="Experience" />
         <Timeline />
       </div>
     </div>

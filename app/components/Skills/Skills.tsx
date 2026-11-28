@@ -22,7 +22,7 @@ const Skills = ({}) => {
   return (
     <div className={styles.container}>
       <Header
-        number="01"
+        number="02"
         title="Professional"
         subtitle="My skill set and proficiency"
       />

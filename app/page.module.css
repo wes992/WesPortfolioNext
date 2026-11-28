@@ -25,19 +25,27 @@
   }
 }
 
-.section:nth-child(1) {
+.landing .overlay,
+.skills .overlay {
+  color: rgb(var(--media-foreground-rgb));
+  background-color: rgba(var(--media-overlay-rgba));
+  --accent-color: var(--media-accent-rgb);
+}
+
+.landing {
   background-image: url(/images/me.png);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: right -10% bottom 60%;
 }
-.section:nth-child(2) {
+
+.skills {
   background-image: url(/images/coding-vertical.jpg);
   background-size: cover;
   background-repeat: no-repeat;
 }
 
-.section:nth-child(5) {
+.contact {
   min-height: 100%;
   height: 100%;
 }
@@ -51,14 +59,14 @@
     }
   }
 
-  .section:nth-child(1) {
+  .landing {
     background-size: cover;
     background-position: center bottom;
   }
 }
 
 @media screen and (max-width: 600px) {
-  .section:nth-child(1) {
+  .landing {
     background-size: cover;
     background-position: center bottom;
   }

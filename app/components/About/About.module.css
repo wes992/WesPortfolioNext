@@ -1,0 +1,25 @@
+.container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.copy {
+  width: 100%;
+  max-width: 62ch;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+@media screen and (max-width: 486px) {
+  .copy {
+    font-size: 1rem;
+  }
+}
