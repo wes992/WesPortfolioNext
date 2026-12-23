@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Mono } from "next/font/google";
+import { Noto_Sans } from "next/font/google";
 import "./globals.css";
 
-//👇 Configure our font object
-const notoSanse = Noto_Sans_Mono({
+const notoSans = Noto_Sans({
   subsets: ["latin"],
   display: "swap",
 });
@@ -19,8 +18,8 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={notoSanse.className}>{children}</body>
+    <html lang="en" className={notoSans.className}>
+      <body>{children}</body>
     </html>
   );
 }

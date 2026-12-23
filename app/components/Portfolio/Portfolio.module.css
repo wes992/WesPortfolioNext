@@ -126,6 +126,14 @@
   color: rgb(var(--accent-color));
 }
 
+.contributionTitle {
+  font-weight: 700;
+}
+
+.contributionTitle::after {
+  content: ". ";
+}
+
 @media screen and (min-width: 800px) {
   .featured {
     display: grid;

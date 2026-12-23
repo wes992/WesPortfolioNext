@@ -14,6 +14,22 @@ export type ProjectImage = {
   alt: string;
 };
 
+export type ProjectHighlight = {
+  impact: string;
+  value: string;
+};
+
+export type ProjectOverview = {
+  title: string;
+  steps: string[];
+  highlights: ProjectHighlight[];
+};
+
+export type ProjectContribution = {
+  title: string;
+  value: string;
+};
+
 export type Project = {
   id: string;
   title: string;
@@ -23,7 +39,8 @@ export type Project = {
   show: boolean;
   sort: number;
   technologies: string[];
-  contributions: string[];
+  contributions: ProjectContribution[];
+  overview: ProjectOverview;
   description: string;
   images: ProjectImage[];
   url: string;
@@ -36,10 +53,49 @@ const isDocumentReference = (value: unknown): value is DocumentReference =>
   typeof value.path === "string" &&
   "firestore" in value;
 
+const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+
 const strings = (value: unknown) =>
-  Array.isArray(value)
-    ? value.filter((item): item is string => typeof item === "string" && item.trim() !== "")
-    : [];
+  Array.isArray(value) ? value.flatMap((item) => (text(item) ? [text(item)] : [])) : [];
+
+const contributionsFrom = (value: unknown): ProjectContribution[] => {
+  if (!Array.isArray(value)) return [];
+
+  return value.flatMap((item) => {
+    if (typeof item !== "object" || item === null) return [];
+
+    const data = item as DocumentData;
+    const title = text(data.title);
+    const body = text(data.value);
+    return body ? [{ title, value: body }] : [];
+  });
+};
+
+const highlightsFrom = (value: unknown): ProjectHighlight[] => {
+  if (!Array.isArray(value)) return [];
+
+  return value.flatMap((item) => {
+    if (typeof item !== "object" || item === null) return [];
+
+    const data = item as DocumentData;
+    const impact = text(data.impact);
+    const label = text(data.value) || text(data.title);
+    return impact || label ? [{ impact, value: label }] : [];
+  });
+};
+
+const overviewFrom = (value: unknown): ProjectOverview => {
+  if (typeof value !== "object" || value === null) {
+    return { title: "", steps: [], highlights: [] };
+  }
+
+  const data = value as DocumentData;
+  return {
+    title: text(data.title),
+    steps: strings(data.steps),
+    highlights: highlightsFrom(data.highlights),
+  };
+};
 
 const imageFromFields = (data: DocumentData | undefined): ProjectImage | undefined => {
   if (!data) return;
@@ -88,11 +144,23 @@ const toProject = async (
   show: typeof data.show === "boolean" ? data.show : true,
   sort: typeof data.sort === "number" ? data.sort : 0,
   technologies: strings(data.technologies),
-  contributions: strings(data.contributions),
+  contributions: contributionsFrom(data.contributions),
+  overview: overviewFrom(data.overview ?? data.summary),
   description: typeof data.description === "string" ? data.description : "",
   images: await resolveImages(data),
   url: data.url || "",
 });
+
+export const selectFeaturedProject = (projects: Project[]) => {
+  const visible = projects.filter((project) => project.show);
+  const flagged = visible
+    .filter((project) => project.featured)
+    .sort((a, b) => a.sort - b.sort);
+
+  if (flagged.length > 0) return flagged[0];
+
+  return {} as Project;
+};
 
 export const getProjects = async () => {
   try {

@@ -6,7 +6,7 @@ import { ProgressBar } from "../Progress";
 import { Header } from "../Header";
 import { getSkills } from "@/lib/firebase/skills";
 
-const Skills = ({}) => {
+const Skills = ({ }) => {
   const [skills, setSkills] = useState<any[] | undefined>([]);
 
   useEffect(() => {

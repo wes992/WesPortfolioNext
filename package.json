@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "migrate:projects": "node scripts/migrate-projects.mjs"
+    "migrate:projects": "node scripts/migrate-projects.mjs",
+    "migrate:services": "node scripts/migrate-services.mjs"
   },
   "dependencies": {
     "firebase": "^10.14.1",

@@ -14,26 +14,26 @@ type NavProps = {
 };
 
 const links = [
+  // {
+  //   id: "about",
+  //   text: "About",
+  //   route: "#about",
+  // },
   {
-    id: "about",
-    text: "About",
-    route: "#about",
+    id: "work",
+    text: "Work",
+    route: "#work",
   },
   {
-    id: "skills",
-    text: "Skills",
-    route: "#skills",
+    id: "services",
+    text: "Services",
+    route: "#services",
   },
-  {
-    id: "portfolio",
-    text: "Portfolio",
-    route: "#portfolio",
-  },
-  {
-    id: "experience",
-    text: "Experience",
-    route: "#experience",
-  },
+  // {
+  //   id: "experience",
+  //   text: "Experience",
+  //   route: "#experience",
+  // },
   {
     id: "contact",
     text: "Contact",
@@ -41,7 +41,7 @@ const links = [
   },
 ];
 
-const Hamburger = ({ open = false, onClick = () => {} }) => {
+const Hamburger = ({ open = false, onClick = () => { } }) => {
   return (
     <div className={styles.hamburger} onClick={onClick}>
       <div className={`${styles.line} ${open && styles.open}`}></div>

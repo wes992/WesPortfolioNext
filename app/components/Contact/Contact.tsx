@@ -18,12 +18,16 @@ const Contact = () => {
     <div className={styles.container}>
       <div className={styles.content}>
         <div className={styles.textContainer}>
-          <p className={styles.text}>Want to chat?</p>
+          {/* <p className={styles.text}>Want to chat?</p>
           <p className={styles.text}>Need a proposal?</p>
           <p className={styles.text}>Send me a message or email me at</p>
           <p className={styles.text}>
             <a href="mailto:productivejs@gmail.com"> productivejs@gmail.com</a>
-          </p>
+          </p> */}
+          <div className={styles.header}>
+            Have a project in mind?
+          </div>
+          <div className={styles.text}>Tell me what you’re trying to build or improve, what’s getting in the way, and when you’d like to get started. If it’s a fit, we can scope the work and put together a proposal.</div>
         </div>
         <ContactForm onSubmit={onSubmitForm} />
       </div>

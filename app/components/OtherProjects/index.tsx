@@ -1,0 +1,1 @@
+export { OtherProjectsCard } from './OtherProjectsCard'
